@@ -26,20 +26,32 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
+            'username' => fake()->unique()->userName(),
             'password' => static::$password ??= Hash::make('password'),
+            'role' => User::ROLE_CASHIER,
+            'is_active' => true,
+            'must_change_password' => false,
             'remember_token' => Str::random(10),
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
-    public function unverified(): static
+    public function owner(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
-        ]);
+        return $this->state(fn(array $attributes) => ['role' => User::ROLE_OWNER]);
+    }
+
+    public function cashier(): static
+    {
+        return $this->state(fn(array $attributes) => ['role' => User::ROLE_CASHIER]);
+    }
+
+    public function inactive(): static
+    {
+        return $this->state(fn(array $attributes) => ['is_active' => false]);
+    }
+
+    public function mustChangePassword(): static
+    {
+        return $this->state(fn(array $attributes) => ['must_change_password' => true]);
     }
 }

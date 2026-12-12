@@ -1,7 +1,5 @@
 <?php
 
-test('returns a successful response', function () {
-    $response = $this->get('/');
-
-    $response->assertOk();
+test('the home address sends people to the dashboard', function () {
+    $this->get('/')->assertRedirect('/dashboard');
 });

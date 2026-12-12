@@ -1,8 +1,252 @@
 @import 'tailwindcss';
 
 @source '../views';
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Type: Source Sans 3 for reading, Bitter (a sturdy slab, like a painted shop sign) for headings */
+    --font-sans: 'Source Sans 3 Variable', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Bitter Variable', Georgia, 'Times New Roman', serif;
+
+    /* Forest green: primary */
+    --color-forest-50: #eef7f1;
+    --color-forest-100: #d7ecdd;
+    --color-forest-200: #aed7bb;
+    --color-forest-300: #7dbb93;
+    --color-forest-400: #4f9a6c;
+    --color-forest-500: #348053;
+    --color-forest-600: #276a43;
+    --color-forest-700: #1d5a38;
+    --color-forest-800: #154a2d;
+    --color-forest-900: #0f3a23;
+    --color-forest-950: #0a2817;
+
+    /* Warm cream: awning, signboard and soft highlights */
+    --color-cream-50: #fffefa;
+    --color-cream-100: #fbf7ea;
+    --color-cream-200: #f3ecd5;
+    --color-cream-300: #e6dbb6;
+
+    /* Muted gold: accent */
+    --color-gold-50: #fdf8e6;
+    --color-gold-100: #f8edc6;
+    --color-gold-200: #f0db95;
+    --color-gold-300: #e6c365;
+    --color-gold-400: #dba93a;
+    --color-gold-500: #c8922a;
+    --color-gold-600: #a87819;
+    --color-gold-700: #7e5911;
+
+    /* Brick red: only for "out of stock", errors and removing things */
+    --color-brick-50: #fdf1ef;
+    --color-brick-100: #fadcd7;
+    --color-brick-200: #f3b7ae;
+    --color-brick-600: #c43d2c;
+    --color-brick-700: #a63022;
+    --color-brick-800: #84261b;
+
+    /* Light green-grey neutrals: page background and borders */
+    --color-mist-50: #f8f9f6;
+    --color-mist-100: #f1f4ef;
+    --color-mist-200: #e3e9df;
+    --color-mist-300: #ccd5c7;
+    --color-mist-400: #a9b5a3;
+    --color-mist-500: #7d8c78; /* borders of text boxes: 3:1 against white */
+
+    /* Dark charcoal with a hint of green: text */
+    --color-ink: #1d2823;
+
+    --shadow-card: 0 1px 0 rgb(15 58 35 / 0.04), 0 8px 20px -10px rgb(15 58 35 / 0.22);
+    --shadow-pop: 0 24px 60px -20px rgb(10 40 23 / 0.55);
+}
+
+@layer base {
+    /* A bit larger than normal so everything is easy to read */
+    html {
+        font-size: 112.5%;
+    }
+
+    body {
+        font-family: var(--font-sans);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    /* ---------- Buttons: big, with a pressed-down edge ---------- */
+    .btn {
+        @apply inline-flex min-h-12 cursor-pointer select-none items-center justify-center gap-2 rounded-xl border-2 px-5 py-2.5 text-lg font-semibold transition-[transform,box-shadow,background-color,border-color] duration-100 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-gold-500 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-sm {
+        @apply min-h-10 rounded-lg px-3.5 py-1.5 text-base;
+    }
+
+    .btn-primary {
+        @apply border-forest-800 bg-forest-700 text-cream-50 shadow-[0_3px_0_var(--color-forest-950)] hover:bg-forest-600 active:shadow-[0_1px_0_var(--color-forest-950)];
+    }
+
+    .btn-secondary {
+        @apply border-mist-300 bg-white text-forest-800 shadow-[0_3px_0_var(--color-mist-300)] hover:border-forest-400 hover:bg-forest-50 active:shadow-[0_1px_0_var(--color-mist-300)];
+    }
+
+    .btn-gold {
+        @apply border-gold-600 bg-gold-400 text-forest-950 shadow-[0_3px_0_var(--color-gold-700)] hover:bg-gold-300 active:shadow-[0_1px_0_var(--color-gold-700)];
+    }
+
+    .btn-danger {
+        @apply border-brick-200 bg-white text-brick-700 shadow-[0_3px_0_var(--color-brick-100)] hover:border-brick-600 hover:bg-brick-50 active:shadow-[0_1px_0_var(--color-brick-100)];
+    }
+
+    /* ---------- Fields ---------- */
+    .input {
+        @apply block min-h-12 w-full rounded-xl border-2 border-mist-500 bg-white px-4 py-2 text-lg text-ink shadow-[inset_0_1px_2px_rgb(15_58_35/0.07)] placeholder:text-ink/50 hover:border-forest-500 focus:border-forest-600 focus:outline-4 focus:outline-gold-400/50;
+    }
+
+    /* ---------- Surfaces ---------- */
+    .card {
+        @apply rounded-2xl border border-mist-200 bg-white shadow-card;
+    }
+
+    /* ---------- Status badges (always an icon + a word, never color alone) ---------- */
+    .badge {
+        @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-base font-semibold;
+    }
+
+    .badge-ok {
+        @apply bg-forest-100 text-forest-800;
+    }
+
+    .badge-low {
+        @apply bg-gold-100 text-gold-700;
+    }
+
+    .badge-out {
+        @apply bg-brick-100 text-brick-800;
+    }
+
+    .badge-off {
+        @apply bg-mist-200 text-ink/75;
+    }
+
+    /* ---------- The shop awning (login page and sidebar) ---------- */
+    .awning-wrap {
+        filter: drop-shadow(0 6px 5px rgb(0 0 0 / 0.28));
+    }
+
+    .awning {
+        --stripe: 3rem;
+        --scallop: 1.5rem;
+        height: 4.5rem;
+        background: repeating-linear-gradient(
+            90deg,
+            var(--color-forest-600) 0 var(--stripe),
+            var(--color-cream-100) var(--stripe) calc(var(--stripe) * 2)
+        );
+        -webkit-mask:
+            linear-gradient(#000 0 0) top / 100% calc(100% - var(--scallop)) no-repeat,
+            radial-gradient(circle at 50% 0, #000 calc(var(--scallop) - 0.5px), transparent var(--scallop)) bottom / var(--stripe) var(--scallop) repeat-x;
+        mask:
+            linear-gradient(#000 0 0) top / 100% calc(100% - var(--scallop)) no-repeat,
+            radial-gradient(circle at 50% 0, #000 calc(var(--scallop) - 0.5px), transparent var(--scallop)) bottom / var(--stripe) var(--scallop) repeat-x;
+    }
+
+    .awning-sm {
+        --stripe: 1.5rem;
+        --scallop: 0.75rem;
+        height: 1.5rem;
+    }
+
+    /* ---------- Data tables: a normal table on wide screens, stacked cards on phones ---------- */
+    .data-table {
+        width: 100%;
+        text-align: left;
+        font-size: 1.0625rem;
+    }
+
+    .data-table thead {
+        background: var(--color-cream-100);
+        font-size: 0.9375rem;
+        color: color-mix(in srgb, var(--color-ink) 75%, transparent);
+    }
+
+    .data-table th {
+        padding: 0.75rem 1rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .data-table td {
+        padding: 0.9rem 1rem;
+        vertical-align: middle;
+    }
+
+    .data-table tbody tr {
+        border-top: 1px solid var(--color-mist-200);
+        transition: background-color 100ms;
+    }
+
+    .data-table tbody tr:hover {
+        background: var(--color-cream-50);
+    }
+
+    .data-table .cell-actions {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        white-space: nowrap;
+    }
+
+    @media (max-width: 47.99rem) {
+        .data-table thead {
+            display: none;
+        }
+
+        .data-table,
+        .data-table tbody,
+        .data-table td {
+            display: block;
+        }
+
+        /* Each row becomes a small card: name on top, details side by side, buttons at the bottom */
+        .data-table tbody tr {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            padding: 0.75rem 0.25rem;
+        }
+
+        .data-table td:first-child,
+        .data-table td:last-child {
+            grid-column: 1 / -1;
+        }
+
+        .data-table td {
+            padding: 0.4rem 1rem;
+        }
+
+        .data-table td[data-label]::before {
+            content: attr(data-label);
+            display: block;
+            margin-bottom: 0.15rem;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: color-mix(in srgb, var(--color-ink) 65%, transparent);
+        }
+
+        .data-table .cell-actions {
+            justify-content: flex-start;
+        }
+    }
 }
